@@ -2,11 +2,11 @@
 
 A template repository in the shape [NeoReport](https://github.com/dasultras/NeoReport) expects from a customer: Typst templates with a JSON Schema each, a corporate design package, fonts and approved text snippets. Muster GmbH and all data are fictional.
 
-| Template | What it shows |
-| --- | --- |
-| `brief` | DIN 5008 letter. Salutation derived from title and name, Markdown body, mailing notice, attachments, a link rendered as QR code |
-| `rechnung` | Line items, discount, VAT per rate, due date and early-payment discount computed from the invoice date, reverse charge, GiroCode (EPC QR) built from the total, text snippets, `x-internal` field |
-| `arbeitszeugnis` | Grades pick approved wording from `snippets/arbeitszeugnis.yaml` |
+| Template         | What it shows                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `brief`          | DIN 5008 letter. Salutation derived from title and name, Markdown body, mailing notice, attachments, a link rendered as QR code                                                                   |
+| `rechnung`       | Line items, discount, VAT per rate, due date and early-payment discount computed from the invoice date, reverse charge, GiroCode (EPC QR) built from the total, text snippets, `x-internal` field |
+| `arbeitszeugnis` | Grades pick approved wording from `snippets/arbeitszeugnis.yaml`                                                                                                                                  |
 
 ## Layout
 
