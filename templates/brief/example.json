@@ -1,0 +1,32 @@
+{
+  "empfaenger": {
+    "firma": "Hofmann Bau GmbH",
+    "anrede": "Frau",
+    "titel": "Dr.",
+    "vorname": "Lena",
+    "nachname": "Hofmann",
+    "strasse": "Am Werkhof 7",
+    "plz": "54321",
+    "ort": "Beispielstadt"
+  },
+  "versand": { "art": "Einschreiben", "vertraulich": false },
+  "bezug": {
+    "datum": "2026-12-10",
+    "ihr_zeichen": "LH/2026-118",
+    "ihre_nachricht_vom": "2026-12-02",
+    "unser_zeichen": "VK-4711"
+  },
+  "inhalt": {
+    "betreff": "Ihre Anfrage zur Wartung der Lüftungsanlage",
+    "text": "vielen Dank für Ihre Anfrage. Gern übernehmen wir die jährliche Wartung Ihrer Lüftungsanlage. Der Termin umfasst:\n\n- Filterwechsel und Reinigung der Zuluftkanäle\n- Prüfung der Wärmerückgewinnung\n- **Prüfprotokoll** nach DIN EN 16798\n\nBuchen Sie Ihren Wunschtermin einfach über den QR-Code oder rufen Sie uns an.",
+    "link": "https://muster-gmbh.example/termin?ref=VK-4711",
+    "anlagen": ["Leistungsbeschreibung Wartung", "Allgemeine Geschäftsbedingungen"]
+  },
+  "absender": {
+    "name": "Jonas Petersen",
+    "funktion": "Kundenservice",
+    "zeichnung": "i. A.",
+    "telefon": "+49 123 456789-12",
+    "email": "j.petersen@muster-gmbh.example"
+  }
+}

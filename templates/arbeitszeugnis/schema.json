@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Arbeitszeugnis",
+  "description": "Qualifiziertes Arbeitszeugnis. Die Bewertung setzt freigegebene Textbausteine der Personalabteilung ein.",
+  "type": "object",
+  "required": ["mitarbeiter", "beschaeftigung", "bewertung", "abschluss"],
+  "properties": {
+    "mitarbeiter": {
+      "type": "object",
+      "title": "Für wen ist das Zeugnis?",
+      "required": ["vorname", "nachname"],
+      "properties": {
+        "anrede": {
+          "type": "string",
+          "title": "Anrede",
+          "default": "keine",
+          "oneOf": [
+            { "const": "Frau", "title": "Frau" },
+            { "const": "Herr", "title": "Herr" },
+            { "const": "keine", "title": "Keine Anrede" }
+          ]
+        },
+        "titel": { "type": "string", "title": "Titel", "examples": ["Dr."] },
+        "vorname": { "type": "string", "title": "Vorname" },
+        "nachname": { "type": "string", "title": "Nachname" },
+        "geburtsdatum": {
+          "type": "string",
+          "format": "date",
+          "title": "Geburtsdatum",
+          "description": "Nur angeben, wenn die Person das wünscht."
+        }
+      }
+    },
+    "beschaeftigung": {
+      "type": "object",
+      "title": "Wann und als was war die Person beschäftigt?",
+      "required": ["eintritt", "austritt", "position", "aufgaben", "beendigung"],
+      "properties": {
+        "eintritt": { "type": "string", "format": "date", "title": "Eintritt" },
+        "austritt": { "type": "string", "format": "date", "title": "Austritt" },
+        "position": { "type": "string", "title": "Position" },
+        "abteilung": { "type": "string", "title": "Abteilung" },
+        "aufgaben": {
+          "type": "array",
+          "title": "Aufgaben",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "beendigung": {
+          "type": "string",
+          "title": "Grund der Beendigung",
+          "default": "eigener-wunsch",
+          "oneOf": [
+            { "const": "eigener-wunsch", "title": "Auf eigenen Wunsch" },
+            { "const": "einvernehmlich", "title": "Im gegenseitigen Einvernehmen" },
+            { "const": "befristung", "title": "Ende der Befristung" },
+            { "const": "betrieblich", "title": "Aus betriebsbedingten Gründen" }
+          ]
+        }
+      }
+    },
+    "bewertung": {
+      "type": "object",
+      "title": "Wie bewerten Sie Leistung und Verhalten?",
+      "description": "Die Noten wählen die Formulierungen aus snippets/arbeitszeugnis.yaml.",
+      "required": ["leistung", "verhalten"],
+      "properties": {
+        "leistung": { "$ref": "#/definitions/note", "title": "Leistung" },
+        "verhalten": { "$ref": "#/definitions/note", "title": "Verhalten" }
+      }
+    },
+    "abschluss": {
+      "type": "object",
+      "title": "Wer stellt das Zeugnis aus?",
+      "required": ["datum", "name"],
+      "properties": {
+        "datum": { "type": "string", "format": "date", "title": "Ausstellungsdatum" },
+        "name": { "type": "string", "title": "Name" },
+        "funktion": { "type": "string", "title": "Funktion" }
+      }
+    }
+  },
+  "definitions": {
+    "note": {
+      "type": "integer",
+      "default": 2,
+      "oneOf": [
+        { "const": 1, "title": "Sehr gut" },
+        { "const": 2, "title": "Gut" },
+        { "const": 3, "title": "Befriedigend" },
+        { "const": 4, "title": "Ausreichend" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mitarbeiter": {
+    "anrede": "Frau",
+    "vorname": "Derya",
+    "nachname": "Yilmaz",
+    "geburtsdatum": "1991-03-14"
+  },
+  "beschaeftigung": {
+    "eintritt": "2021-04-01",
+    "austritt": "2026-12-31",
+    "position": "Projektingenieurin",
+    "abteilung": "Technische Gebäudeausrüstung",
+    "aufgaben": [
+      "Planung von Lüftungs- und Klimaanlagen für Gewerbebauten",
+      "Abstimmung mit Architekturbüros, Bauherren und Behörden",
+      "Bauleitung und Abnahme vor Ort",
+      "Einarbeitung neuer Kolleginnen und Kollegen"
+    ],
+    "beendigung": "eigener-wunsch"
+  },
+  "bewertung": { "leistung": 1, "verhalten": 1 },
+  "abschluss": { "datum": "2026-12-31", "name": "Erika Mustermann", "funktion": "Geschäftsführerin" }
+}

@@ -1,0 +1,47 @@
+{
+  "kunde": {
+    "name": "Hofmann Bau GmbH",
+    "zusatz": "Buchhaltung",
+    "strasse": "Am Werkhof 7",
+    "plz": "54321",
+    "ort": "Beispielstadt",
+    "kundennummer": "K-10233",
+    "ust_id": "DE987654321"
+  },
+  "rechnung": {
+    "nummer": "RE-2026-0042",
+    "datum": "2026-12-10",
+    "leistung_von": "2026-11-01",
+    "leistung_bis": "2026-11-30",
+    "bestellung": "PO-88412",
+    "kostenstelle": "4711"
+  },
+  "positionen": [
+    {
+      "beschreibung": "Wartung Lüftungsanlage",
+      "details": "Filterwechsel, Reinigung der Zuluftkanäle, **Prüfprotokoll** nach DIN EN 16798",
+      "menge": 1,
+      "einheit": "Pauschal",
+      "einzelpreis": 480,
+      "ust": 19
+    },
+    { "beschreibung": "Techniker vor Ort", "menge": 6.5, "einheit": "Std.", "einzelpreis": 78.5, "ust": 19 },
+    { "beschreibung": "Anfahrt", "menge": 42, "einheit": "km", "einzelpreis": 0.6, "ust": 19 },
+    {
+      "beschreibung": "Fachbuch „Raumlufttechnik kompakt“",
+      "menge": 2,
+      "einheit": "Stk.",
+      "einzelpreis": 39.9,
+      "ust": 7
+    }
+  ],
+  "konditionen": {
+    "zahlungsziel_tage": 14,
+    "rabatt_prozent": 5,
+    "skonto_prozent": 2,
+    "skonto_tage": 7,
+    "reverse_charge": false,
+    "hinweise": ["eigentumsvorbehalt", "verzug"],
+    "bemerkung": "Die nächste Wartung empfehlen wir im **November 2027**."
+  }
+}

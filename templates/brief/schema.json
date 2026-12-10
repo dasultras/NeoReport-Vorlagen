@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Geschäftsbrief",
+  "description": "Brief nach DIN 5008 mit Freitext in Markdown, Anlagen und optionalem QR-Code.",
+  "type": "object",
+  "required": ["empfaenger", "bezug", "inhalt", "absender"],
+  "properties": {
+    "empfaenger": {
+      "type": "object",
+      "title": "An wen geht der Brief?",
+      "description": "Die Briefanrede ergibt sich aus Anrede, Titel und Nachname.",
+      "required": ["strasse", "plz", "ort"],
+      "properties": {
+        "firma": { "type": "string", "title": "Firma" },
+        "anrede": {
+          "type": "string",
+          "title": "Anrede",
+          "default": "keine",
+          "oneOf": [
+            { "const": "Frau", "title": "Frau" },
+            { "const": "Herr", "title": "Herr" },
+            { "const": "keine", "title": "Keine Anrede" }
+          ]
+        },
+        "titel": { "type": "string", "title": "Titel", "examples": ["Dr.", "Prof. Dr."] },
+        "vorname": { "type": "string", "title": "Vorname" },
+        "nachname": { "type": "string", "title": "Nachname" },
+        "strasse": { "type": "string", "title": "Straße und Hausnummer" },
+        "plz": { "type": "string", "title": "PLZ", "pattern": "^[0-9A-Z -]{3,10}$" },
+        "ort": { "type": "string", "title": "Ort" },
+        "land": { "type": "string", "title": "Land", "description": "Leer lassen für Deutschland." }
+      }
+    },
+    "versand": {
+      "type": "object",
+      "title": "Wie geht der Brief raus?",
+      "description": "Erscheint als Vermerk über der Anschrift.",
+      "properties": {
+        "art": {
+          "type": "string",
+          "title": "Versandart",
+          "oneOf": [
+            { "const": "Einschreiben", "title": "Einschreiben" },
+            { "const": "Einschreiben mit Rückschein", "title": "Einschreiben mit Rückschein" },
+            { "const": "Vorab per E-Mail", "title": "Vorab per E-Mail" }
+          ]
+        },
+        "vertraulich": { "type": "boolean", "title": "Persönlich/Vertraulich", "default": false }
+      }
+    },
+    "bezug": {
+      "type": "object",
+      "title": "Worauf bezieht sich der Brief?",
+      "required": ["datum"],
+      "properties": {
+        "datum": { "type": "string", "format": "date", "title": "Datum des Briefs" },
+        "ihr_zeichen": { "type": "string", "title": "Ihr Zeichen" },
+        "ihre_nachricht_vom": { "type": "string", "format": "date", "title": "Ihre Nachricht vom" },
+        "unser_zeichen": { "type": "string", "title": "Unser Zeichen" }
+      }
+    },
+    "inhalt": {
+      "type": "object",
+      "title": "Was steht im Brief?",
+      "required": ["betreff", "text"],
+      "properties": {
+        "betreff": { "type": "string", "title": "Betreff", "maxLength": 120 },
+        "text": {
+          "type": "string",
+          "title": "Text",
+          "description": "Markdown: **fett**, _kursiv_, Listen mit „-“. Die Anrede steht automatisch davor.",
+          "contentMediaType": "text/markdown"
+        },
+        "link": {
+          "type": "string",
+          "format": "uri",
+          "title": "Link als QR-Code",
+          "description": "Zum Beispiel eine Terminbuchung. Steht als QR-Code unter dem Text."
+        },
+        "anlagen": { "type": "array", "title": "Anlagen", "items": { "type": "string" } }
+      }
+    },
+    "absender": {
+      "type": "object",
+      "title": "Wer unterschreibt?",
+      "description": "Name, Telefon und E-Mail stehen auch im Infoblock rechts neben der Anschrift.",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "title": "Name" },
+        "funktion": { "type": "string", "title": "Funktion" },
+        "zeichnung": {
+          "type": "string",
+          "title": "Zeichnungsbefugnis",
+          "oneOf": [
+            { "const": "i. A.", "title": "Im Auftrag (i. A.)" },
+            { "const": "i. V.", "title": "In Vertretung (i. V.)" },
+            { "const": "ppa.", "title": "Prokura (ppa.)" }
+          ]
+        },
+        "telefon": { "type": "string", "title": "Telefon", "pattern": "^\\+?[0-9 ()/-]{6,}$" },
+        "email": { "type": "string", "format": "email", "title": "E-Mail" }
+      }
+    }
+  }
+}
