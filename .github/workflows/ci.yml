@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    env:
+      TYPST_ROOT: .
+      TYPST_FONT_PATHS: fonts
+      TYPST_PACKAGE_PATH: packages
+      TYPST_IGNORE_SYSTEM_FONTS: "true"
+      TYPST_IGNORE_EMBEDDED_FONTS: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: typst-community/setup-typst@00ad6338f0b34724ea002136bfb701a6c18585b0 # v5.3.2
+        with:
+          typst-version: 0.14.2
+      - name: Compile templates
+        run: |
+          mkdir -p out
+          for main in templates/*/main.typ; do
+            id=$(basename "$(dirname "$main")")
+            typst compile --pdf-standard a-3b "$main" "out/$id.pdf"
+            typst compile --pdf-standard ua-1 "$main" "out/$id.ua-1.pdf"
+          done
+      - name: Validate with veraPDF
+        run: docker run --rm -v "$PWD/out:/data:ro" verapdf/cli:v1.30.4 --format text --recurse /data
+      - name: Upload PDFs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf
+          path: out/

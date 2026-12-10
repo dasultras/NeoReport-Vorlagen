@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Rechnung",
+  "description": "Rechnung mit Positionen, Umsatzsteuer je Steuersatz, Rabatt, Skonto und GiroCode für die Banking-App.",
+  "type": "object",
+  "required": ["kunde", "rechnung", "positionen"],
+  "properties": {
+    "kunde": {
+      "type": "object",
+      "title": "An wen geht die Rechnung?",
+      "required": ["name", "strasse", "plz", "ort"],
+      "properties": {
+        "name": { "type": "string", "title": "Firma oder Name" },
+        "zusatz": { "type": "string", "title": "Zusatz", "description": "Zum Beispiel Abteilung oder Ansprechperson." },
+        "strasse": { "type": "string", "title": "Straße und Hausnummer" },
+        "plz": { "type": "string", "title": "PLZ", "pattern": "^[0-9A-Z -]{3,10}$" },
+        "ort": { "type": "string", "title": "Ort" },
+        "land": { "type": "string", "title": "Land", "description": "Leer lassen für Deutschland." },
+        "kundennummer": { "type": "string", "title": "Kundennummer" },
+        "ust_id": {
+          "type": "string",
+          "title": "USt-IdNr.",
+          "description": "Pflicht bei Reverse Charge.",
+          "pattern": "^[A-Z]{2}[0-9A-Z+*.]{2,12}$"
+        }
+      }
+    },
+    "rechnung": {
+      "type": "object",
+      "title": "Welche Rechnung ist das?",
+      "description": "Das Fälligkeitsdatum berechnet die Vorlage aus Rechnungsdatum und Zahlungsziel.",
+      "required": ["nummer", "datum"],
+      "properties": {
+        "nummer": { "type": "string", "title": "Rechnungsnummer", "pattern": "^[A-Z0-9/-]+$" },
+        "datum": { "type": "string", "format": "date", "title": "Rechnungsdatum" },
+        "leistung_von": {
+          "type": "string",
+          "format": "date",
+          "title": "Leistung von",
+          "description": "Leer lassen, wenn das Leistungsdatum dem Rechnungsdatum entspricht."
+        },
+        "leistung_bis": { "type": "string", "format": "date", "title": "Leistung bis" },
+        "bestellung": { "type": "string", "title": "Ihre Bestellung" },
+        "kostenstelle": {
+          "type": "string",
+          "title": "Kostenstelle",
+          "description": "Nur für Buchhaltung und DMS. Steht nicht auf der Rechnung.",
+          "x-internal": true
+        }
+      }
+    },
+    "positionen": {
+      "type": "array",
+      "title": "Was wird berechnet?",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["beschreibung", "menge", "einheit", "einzelpreis", "ust"],
+        "properties": {
+          "beschreibung": { "type": "string", "title": "Beschreibung" },
+          "details": { "type": "string", "title": "Details", "contentMediaType": "text/markdown" },
+          "menge": { "type": "number", "title": "Menge", "exclusiveMinimum": 0, "default": 1 },
+          "einheit": {
+            "type": "string",
+            "title": "Einheit",
+            "default": "Stk.",
+            "enum": ["Stk.", "Std.", "Pauschal", "Monat", "km", "m²"]
+          },
+          "einzelpreis": { "type": "number", "title": "Einzelpreis netto in Euro", "minimum": 0, "multipleOf": 0.01 },
+          "ust": {
+            "type": "integer",
+            "title": "Umsatzsteuer",
+            "default": 19,
+            "oneOf": [
+              { "const": 19, "title": "19 %" },
+              { "const": 7, "title": "7 %" },
+              { "const": 0, "title": "0 % (steuerfrei)" }
+            ]
+          }
+        }
+      }
+    },
+    "konditionen": {
+      "type": "object",
+      "title": "Zu welchen Konditionen?",
+      "properties": {
+        "zahlungsziel_tage": {
+          "type": "integer",
+          "title": "Zahlungsziel in Tagen",
+          "minimum": 0,
+          "maximum": 120,
+          "default": 14
+        },
+        "rabatt_prozent": { "type": "number", "title": "Rabatt in Prozent", "minimum": 0, "maximum": 100 },
+        "skonto_prozent": { "type": "number", "title": "Skonto in Prozent", "exclusiveMinimum": 0, "maximum": 10 },
+        "skonto_tage": { "type": "integer", "title": "Skonto bei Zahlung innerhalb von Tagen", "minimum": 1, "maximum": 60 },
+        "reverse_charge": {
+          "type": "boolean",
+          "title": "Reverse Charge",
+          "description": "Leistung an ein Unternehmen im EU-Ausland. Die Umsatzsteuer schuldet der Kunde.",
+          "default": false
+        },
+        "hinweise": {
+          "type": "array",
+          "title": "Hinweise",
+          "description": "Freigegebene Textbausteine aus snippets/rechnung.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "oneOf": [
+              { "const": "eigentumsvorbehalt", "title": "Eigentumsvorbehalt" },
+              { "const": "aufbewahrung", "title": "Aufbewahrungspflicht für Privatkunden (§ 14b UStG)" },
+              { "const": "verzug", "title": "Verzugszinsen" }
+            ]
+          }
+        },
+        "bemerkung": { "type": "string", "title": "Bemerkung", "contentMediaType": "text/markdown" }
+      },
+      "dependencies": {
+        "skonto_prozent": ["skonto_tage"],
+        "skonto_tage": ["skonto_prozent"]
+      }
+    }
+  },
+  "if": {
+    "required": ["konditionen"],
+    "properties": {
+      "konditionen": {
+        "type": "object",
+        "required": ["reverse_charge"],
+        "properties": { "reverse_charge": { "const": true } }
+      }
+    }
+  },
+  "then": { "properties": { "kunde": { "type": "object", "required": ["ust_id"] } } }
+}

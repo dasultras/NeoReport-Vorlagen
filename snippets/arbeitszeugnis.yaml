@@ -1,0 +1,21 @@
+# INVARIANT: keys match templates/arbeitszeugnis/schema.json, {name} and {austritt} are placeholders
+leistung:
+  "1": "{name} erledigte alle Aufgaben stets zu unserer vollsten Zufriedenheit und überzeugte durch umfassendes Fachwissen, hohe Eigeninitiative und absolute Zuverlässigkeit."
+  "2": "{name} erledigte alle Aufgaben stets zu unserer vollen Zufriedenheit und arbeitete zuverlässig, sorgfältig und selbstständig."
+  "3": "{name} erledigte die Aufgaben zu unserer vollen Zufriedenheit und arbeitete sorgfältig."
+  "4": "{name} erledigte die Aufgaben zu unserer Zufriedenheit."
+verhalten:
+  "1": "Das Verhalten gegenüber Vorgesetzten, Kolleginnen und Kollegen sowie Kundinnen und Kunden war stets vorbildlich."
+  "2": "Das Verhalten gegenüber Vorgesetzten, Kolleginnen und Kollegen sowie Kundinnen und Kunden war stets einwandfrei."
+  "3": "Das Verhalten gegenüber Vorgesetzten, Kolleginnen und Kollegen sowie Kundinnen und Kunden war einwandfrei."
+  "4": "Das Verhalten gegenüber Vorgesetzten, Kolleginnen und Kollegen sowie Kundinnen und Kunden gab keinen Anlass zu Beanstandungen."
+beendigung:
+  eigener-wunsch: "{name} verlässt unser Unternehmen zum {austritt} auf eigenen Wunsch."
+  einvernehmlich: "Das Arbeitsverhältnis endet zum {austritt} im gegenseitigen Einvernehmen."
+  befristung: "Das Arbeitsverhältnis endet zum {austritt} mit Ablauf der vereinbarten Befristung."
+  betrieblich: "Das Arbeitsverhältnis endet zum {austritt} aus betriebsbedingten Gründen."
+schluss:
+  "1": "Wir bedauern das Ausscheiden sehr, danken für die stets ausgezeichnete Zusammenarbeit und wünschen für die berufliche und private Zukunft alles Gute und weiterhin viel Erfolg."
+  "2": "Wir danken für die stets gute Zusammenarbeit und wünschen für die berufliche und private Zukunft alles Gute und weiterhin viel Erfolg."
+  "3": "Wir danken für die Zusammenarbeit und wünschen für die Zukunft alles Gute."
+  "4": "Wir wünschen für die Zukunft alles Gute."

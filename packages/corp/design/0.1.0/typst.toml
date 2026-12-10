@@ -1,0 +1,6 @@
+[package]
+name = "design"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Muster GmbH"]
+description = "Corporate design of Muster GmbH: letterhead, footer and formatting helpers."
