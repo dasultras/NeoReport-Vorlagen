@@ -1,0 +1,27 @@
+{
+  "name": "NeoReport-Vorlagen",
+  "image": "mcr.microsoft.com/devcontainers/base:2-trixie",
+  "features": {
+    "ghcr.io/devcontainers-extra/features/gh-release:1": {
+      "repo": "typst/typst",
+      "binaryNames": "typst",
+      "version": "0.14.2",
+      "assetRegex": "unknown-linux-musl"
+    }
+  },
+  "containerEnv": {
+    "TYPST_ROOT": "${containerWorkspaceFolder}",
+    "TYPST_FONT_PATHS": "${containerWorkspaceFolder}/fonts",
+    "TYPST_PACKAGE_PATH": "${containerWorkspaceFolder}/packages",
+    "TYPST_IGNORE_SYSTEM_FONTS": "true",
+    "TYPST_IGNORE_EMBEDDED_FONTS": "true"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["myriad-dreamin.tinymist@0.14.20"],
+      "settings": {
+        "tinymist.systemFonts": false
+      }
+    }
+  }
+}
