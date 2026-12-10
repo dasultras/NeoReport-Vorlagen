@@ -45,7 +45,7 @@ NeoReport restores the form from the payload embedded in a generated PDF and mig
 
 ## DMS properties
 
-`"x-dms-property": "<propertyName>"` maps a field to a DMS index property. If the DMS reads and writes different properties, use `{ "read": "<propertyName>", "write": "<propertyName>" }`. Fields with `x-internal`, like `rechnung.kostenstelle`, still go to the DMS, they only stay out of the PDF and its embedded payload. `rechnung` shows the mapping.
+`"x-dms-property": "<propertyName>"` maps a field to a DMS index property. If the DMS reads and writes different properties, use `{ "read": "<propertyName>", "write": "<propertyName>" }`. Use semantic field names, never instance-specific DMS IDs, because `schema.json` is embedded in the PDF. For Paperless-ngx, `title`, `created`, `correspondent`, and `document_type` map to the built-in document fields; all other names map to custom fields. `x-dms-property` inside array `items` is ignored. Fields with `x-internal`, like `rechnung.kostenstelle`, still go to the DMS, they only stay out of the PDF and its embedded payload. `rechnung` shows the mapping.
 
 ## Compile locally
 

@@ -10,7 +10,7 @@
       "title": "An wen geht die Rechnung?",
       "required": ["name", "strasse", "plz", "ort"],
       "properties": {
-        "name": { "type": "string", "title": "Firma oder Name", "x-dms-property": "Kundenname" },
+        "name": { "type": "string", "title": "Firma oder Name", "x-dms-property": "correspondent" },
         "zusatz": { "type": "string", "title": "Zusatz", "description": "Zum Beispiel Abteilung oder Ansprechperson." },
         "strasse": { "type": "string", "title": "Straße und Hausnummer" },
         "plz": { "type": "string", "title": "PLZ", "pattern": "^[0-9A-Z -]{3,10}$" },
@@ -35,9 +35,9 @@
           "type": "string",
           "title": "Rechnungsnummer",
           "pattern": "^[A-Z0-9/-]+$",
-          "x-dms-property": "Rechnungsnummer"
+          "x-dms-property": "title"
         },
-        "datum": { "type": "string", "format": "date", "title": "Rechnungsdatum", "x-dms-property": "Rechnungsdatum" },
+        "datum": { "type": "string", "format": "date", "title": "Rechnungsdatum", "x-dms-property": "created" },
         "leistung_von": {
           "type": "string",
           "format": "date",
