@@ -10,13 +10,13 @@
       "title": "An wen geht die Rechnung?",
       "required": ["name", "strasse", "plz", "ort"],
       "properties": {
-        "name": { "type": "string", "title": "Firma oder Name" },
+        "name": { "type": "string", "title": "Firma oder Name", "x-dms-property": "correspondent" },
         "zusatz": { "type": "string", "title": "Zusatz", "description": "Zum Beispiel Abteilung oder Ansprechperson." },
         "strasse": { "type": "string", "title": "Straße und Hausnummer" },
         "plz": { "type": "string", "title": "PLZ", "pattern": "^[0-9A-Z -]{3,10}$" },
         "ort": { "type": "string", "title": "Ort" },
         "land": { "type": "string", "title": "Land", "description": "Leer lassen für Deutschland." },
-        "kundennummer": { "type": "string", "title": "Kundennummer" },
+        "kundennummer": { "type": "string", "title": "Kundennummer", "x-dms-property": "Kundennummer" },
         "ust_id": {
           "type": "string",
           "title": "USt-IdNr.",
@@ -31,8 +31,13 @@
       "description": "Das Fälligkeitsdatum berechnet die Vorlage aus Rechnungsdatum und Zahlungsziel.",
       "required": ["nummer", "datum"],
       "properties": {
-        "nummer": { "type": "string", "title": "Rechnungsnummer", "pattern": "^[A-Z0-9/-]+$" },
-        "datum": { "type": "string", "format": "date", "title": "Rechnungsdatum" },
+        "nummer": {
+          "type": "string",
+          "title": "Rechnungsnummer",
+          "pattern": "^[A-Z0-9/-]+$",
+          "x-dms-property": "title"
+        },
+        "datum": { "type": "string", "format": "date", "title": "Rechnungsdatum", "x-dms-property": "created" },
         "leistung_von": {
           "type": "string",
           "format": "date",
@@ -45,7 +50,8 @@
           "type": "string",
           "title": "Kostenstelle",
           "description": "Nur für Buchhaltung und DMS. Steht nicht auf der Rechnung.",
-          "x-internal": true
+          "x-internal": true,
+          "x-dms-property": "Kostenstelle"
         }
       }
     },

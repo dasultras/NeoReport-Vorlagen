@@ -29,6 +29,24 @@ A template reads its payload as a JSON string from `sys.inputs.payload` and fall
 
 NeoReport validates the payload against `schema.json` before rendering, so templates trust it. Fields with `contentMediaType: text/markdown` go through `markdown()` from `@corp/design`, which never runs raw Typst. Templates must not print fields with `x-internal`, they stay out of the embedded payload.
 
+## Schema evolution
+
+NeoReport restores the form from the payload embedded in a generated PDF and migrates it to the current `schema.json` on import. There are no schema version numbers, so migration rules must be idempotent.
+
+- Adding optional fields is compatible and needs no migration.
+- Renaming a field: put `"x-renamed-from": "<oldName>"` on the new property, in the same object. Never reuse an old field name.
+- New required fields need a `"default"`.
+- Fields without a counterpart in the current schema are dropped and listed on the import screen.
+- Fields with `"x-internal": true` must never be `required`, they are missing from the embedded payload.
+
+```json
+"firma": { "type": "string", "title": "Firma oder Name", "x-renamed-from": "name" }
+```
+
+## DMS properties
+
+`"x-dms-property": "<propertyName>"` maps a field to a DMS index property. If the DMS reads and writes different properties, use `{ "read": "<propertyName>", "write": "<propertyName>" }`. Use semantic field names, never instance-specific DMS IDs, because `schema.json` is embedded in the PDF. For Paperless-ngx, `title`, `created`, `correspondent`, and `document_type` map to the built-in document fields; all other names map to custom fields. `x-dms-property` inside array `items` is ignored. Fields with `x-internal`, like `rechnung.kostenstelle`, still go to the DMS, they only stay out of the PDF and its embedded payload. `rechnung` shows the mapping.
+
 ## Compile locally
 
 Typst 0.14.2, the version NeoReport pins. `@preview` packages are downloaded on first use.
