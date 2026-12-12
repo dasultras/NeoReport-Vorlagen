@@ -1,12 +1,14 @@
 {
   // Editor
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.wordWrap": "on",
+  // Typst
   "[typst]": {
     "editor.defaultFormatter": "myriad-dreamin.tinymist"
   },
   "tinymist.systemFonts": false,
+  "tinymist.formatterMode": "typstyle",
+  "tinymist.fontPaths": ["./fonts/"],
   // Git
   "diffEditor.ignoreTrimWhitespace": true
 }

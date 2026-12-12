@@ -1,2 +1,6 @@
+# Tpyst
 *.pdf
 out/
+
+# Mac OS
+.DS_Store
