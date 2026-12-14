@@ -9,6 +9,7 @@
   "tinymist.systemFonts": false,
   "tinymist.formatterMode": "typstyle",
   "tinymist.fontPaths": ["./fonts/"],
+  "tinymist.typstExtraArgs": ["--package-path", "./packages"],
   // Git
   "diffEditor.ignoreTrimWhitespace": true
 }
