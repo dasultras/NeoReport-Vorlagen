@@ -1,4 +1,4 @@
-#import "@corp/design:0.1.0": *
+#import "@corp/design:0.1.0": accent, company, format-date, letter, markdown, money, muted, number, parse-date
 #import "@preview/tiaoma:0.4.0"
 
 #let data = json(bytes(sys.inputs.at("payload", default: read("example.json"))))
@@ -124,5 +124,5 @@ Vielen Dank für Ihren Auftrag. Wir berechnen Ihnen folgende Leistungen:
 ))
 
 #for id in konditionen.at("hinweise", default: ()) {
-  block(text(size: 8.5pt, fill: muted, markdown(read("/snippets/rechnung/" + id + ".md"))))
+  block(text(size: 8.5pt, fill: muted, markdown(read("textbausteine/" + id + ".md"))))
 }

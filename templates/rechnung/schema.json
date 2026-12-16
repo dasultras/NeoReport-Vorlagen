@@ -110,7 +110,7 @@
         "hinweise": {
           "type": "array",
           "title": "Hinweise",
-          "description": "Freigegebene Textbausteine aus snippets/rechnung.",
+          "description": "Freigegebene Textbausteine für die Rechnung.",
           "uniqueItems": true,
           "items": {
             "type": "string",
