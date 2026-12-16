@@ -63,7 +63,7 @@
     "bewertung": {
       "type": "object",
       "title": "Wie bewerten Sie Leistung und Verhalten?",
-      "description": "Die Noten wählen die Formulierungen aus snippets/arbeitszeugnis.yaml.",
+      "description": "Die Noten wählen die Formulierungen aus formulierungen.yaml.",
       "required": ["leistung", "verhalten"],
       "properties": {
         "leistung": { "$ref": "#/definitions/note", "title": "Leistung" },

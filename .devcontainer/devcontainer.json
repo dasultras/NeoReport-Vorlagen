@@ -18,10 +18,7 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["myriad-dreamin.tinymist@0.14.20"],
-      "settings": {
-        "tinymist.systemFonts": false
-      }
+      "extensions": ["myriad-dreamin.tinymist@0.14.20"]
     }
   }
 }

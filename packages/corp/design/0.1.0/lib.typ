@@ -41,7 +41,7 @@
 // WHY: payload Markdown is user input, so raw Typst in HTML comments must never run
 #let markdown(text) = cmarker.render(text, raw-typst: false, h1-level: 2)
 
-#let signature(name, role: none, prefix: none, closing: "Mit freundlichen Grüßen") = block(
+#let signature(name, role: none, closing: "Mit freundlichen Grüßen") = block(
   breakable: false,
   above: 2em,
   {
@@ -51,7 +51,7 @@
     }
     company.name
     v(12mm)
-    (prefix, name).filter(it => it != none).join(" ")
+    name
     if role != none {
       linebreak()
       role
@@ -77,7 +77,7 @@
 }
 
 // WHY: DIN 5008 form B fixes fold marks, address field (45 mm), info block (50 mm) and subject (98.46 mm)
-#let letter(title: none, recipient: none, country: none, notice: (), info: (), body) = {
+#let letter(title: none, recipient: none, country: none, info: (), body) = {
   set document(title: title, author: company.name)
   set text(font: "Fira Sans", size: 10pt, lang: "de", region: "DE")
   set par(leading: 0.6em, spacing: 1.2em)
@@ -109,7 +109,6 @@
     place(top + left, dy: 18mm, block(width: 80mm, {
       block(height: 17.7mm, width: 100%, spacing: 0pt, {
         text(size: 7pt, underline[#company.name · #company.street · #company.postal-code #company.city])
-        place(bottom + left, text(size: 8pt, notice.join(linebreak())))
       })
       let lines = recipient
       if country != none and lower(country) != "deutschland" { lines.push(upper(country)) }

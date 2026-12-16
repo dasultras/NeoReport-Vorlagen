@@ -1,7 +1,7 @@
-#import "@corp/design:0.1.0": *
+#import "@corp/design:0.1.0": company, format-date, letter, markdown, signature
 
 #let data = json(bytes(sys.inputs.at("payload", default: read("example.json"))))
-#let snippets = yaml("/snippets/arbeitszeugnis.yaml")
+#let snippets = yaml("formulierungen.yaml")
 #let mitarbeiter = data.mitarbeiter
 #let beschaeftigung = data.beschaeftigung
 #let bewertung = data.bewertung
