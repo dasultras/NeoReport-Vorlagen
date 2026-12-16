@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-template-id": "brief",
   "title": "Geschäftsbrief",
   "description": "Brief nach DIN 5008 mit Freitext in Markdown, Anlagen und optionalem QR-Code.",
   "type": "object",

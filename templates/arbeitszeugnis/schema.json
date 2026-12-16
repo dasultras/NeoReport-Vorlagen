@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-template-id": "arbeitszeugnis",
   "title": "Arbeitszeugnis",
   "description": "Qualifiziertes Arbeitszeugnis. Die Bewertung setzt freigegebene Textbausteine der Personalabteilung ein.",
   "type": "object",
