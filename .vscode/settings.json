@@ -1,15 +1,11 @@
 {
-  // Editor
-  "editor.formatOnSave": true,
-  "editor.wordWrap": "on",
-  // Typst
   "[typst]": {
-    "editor.defaultFormatter": "myriad-dreamin.tinymist"
+    "editor.defaultFormatter": "myriad-dreamin.tinymist",
+    "editor.formatOnSave": true
   },
   "tinymist.systemFonts": false,
   "tinymist.formatterMode": "typstyle",
-  "tinymist.fontPaths": ["./fonts/"],
-  "tinymist.typstExtraArgs": ["--package-path", "./packages"],
-  // Git
-  "diffEditor.ignoreTrimWhitespace": true
+  "tinymist.rootPath": "${workspaceFolder}",
+  "tinymist.fontPaths": ["./fonts"],
+  "tinymist.typstExtraArgs": ["--package-path", "./packages"]
 }
