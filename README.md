@@ -12,12 +12,14 @@ A template repository in the shape [NeoReport](https://github.com/dasultras/NeoR
 
 | Path                              | Content                                                                    |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| `templates/<id>/main.typ`         | Typst source                                                               |
-| `templates/<id>/schema.json`      | JSON Schema (draft-07) for payload validation and the form                 |
-| `templates/<id>/example.json`     | Example payload for local preview and CI                                   |
+| `templates/<folder>/main.typ`     | Typst source                                                               |
+| `templates/<folder>/schema.json`  | JSON Schema (draft-07) for payload validation and the form                 |
+| `templates/<folder>/example.json` | Example payload for local preview and CI                                   |
 | `packages/corp/design/<version>/` | `@corp/design`: letterhead, footer, Markdown, money and date helpers, logo |
 | `snippets/`                       | Approved text snippets                                                     |
 | `fonts/`                          | The only fonts templates can use (Fira Sans, OFL)                          |
+
+Each `schema.json` must declare a unique `x-template-id`. Keep it unchanged when moving or renaming the folder.
 
 ## Payload contract
 
