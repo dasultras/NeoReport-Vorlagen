@@ -6,6 +6,6 @@
   "tinymist.systemFonts": false,
   "tinymist.formatterMode": "typstyle",
   "tinymist.rootPath": "${workspaceFolder}",
-  "tinymist.fontPaths": ["./fonts"],
+  "tinymist.fontPaths": ["fonts"],
   "tinymist.typstExtraArgs": ["--package-path", "./packages"]
 }
