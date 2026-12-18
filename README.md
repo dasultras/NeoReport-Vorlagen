@@ -3,10 +3,14 @@
 ## Create your first template
 
 1. Open this repository in VS Code and run **Dev Containers: Reopen in Container**. The container includes Typst 0.14.2 and Tinymist.
-2. Copy [templates/brief](templates/brief) to a new folder under `templates/`. In `schema.json`, change the title and give the copy a unique `x-template-id`. Keep that ID when you rename or move the folder.
+2. Copy [templates/brief](templates/brief) **without** its `access.json` to a new folder under `templates/`. In `schema.json`, change the title and give the copy a unique `x-template-id`. Keep that ID when you rename or move the folder.
 3. Open `main.typ` and start the Tinymist preview. Edit `example.json` to try different values. Add fields to `schema.json` for the NeoReport form and use them in `main.typ`.
 
 NeoReport passes the validated data through `sys.inputs.payload`. Local previews use `example.json`. All examples use the [Muster GmbH design](packages/corp/design/0.1.0) and fictional data.
+
+## Template access
+
+Each example grants `use` to `oidc-members` in its own `access.json`. Anyone signed in through the configured OIDC provider can use those templates. New folders directly under `templates/` stay private until you grant access. A nested folder inherits the nearest rule.
 
 ## More examples
 
